@@ -1,0 +1,25 @@
+{% extends 'crypto/base.html' %}
+{% block title %}Новости криптовалют{% endblock %}
+{% block content %}
+<h2 class="text-center mb-4">📰 Последние новости</h2>
+
+{% if news %}
+  <div class="row">
+    {% for item in news %}
+      <div class="col-md-4 mb-3">
+        <div class="card bg-secondary text-light h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ item.title }}</h5>
+            <p class="card-text">{{ item.content|truncatechars:150 }}</p>
+          </div>
+          <div class="card-footer text-muted">
+            {{ item.created_at|date:"d.m.Y H:i" }}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-center">Пока нет новостей 😕</p>
+{% endif %}
+{% endblock %}

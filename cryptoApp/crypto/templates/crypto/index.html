@@ -1,0 +1,25 @@
+{% extends 'crypto/base.html' %}
+{% block title %}Курс криптовалюты{% endblock %}
+{% block content %}
+<h2 class="text-center mb-4">Поиск цены криптовалюты</h2>
+<form method="get" class="text-center mb-4">
+    <input id="crypto" name="crypto" class="form-control w-50 d-inline" placeholder="Введите символ (например BTCUSDT)">
+    <button type="submit" class="btn btn-success ms-2">Показать цену</button>
+</form>
+
+{% if price_data %}
+  <div class="alert alert-info text-center">
+    <h3>{{ price_data.symbol }}</h3>
+    <p>💰 Цена: <strong>{{ price_data.price }}</strong> USD</p>
+  </div>
+{% elif error %}
+  <div class="alert alert-danger text-center">{{ error }}</div>
+{% endif %}
+
+<script>
+$(function() {
+  const cryptoList = ["BTC","ETH","LTC","DOGE","BNB","XRP","ADA","SOL","TRX","DOT","SHIB","AVAX"];
+  $("#crypto").autocomplete({ source: cryptoList });
+});
+</script>
+{% endblock %}
